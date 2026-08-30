@@ -1,0 +1,32 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: eks-learning
+  region: us-east-1
+  version: "1.29"
+
+# Identity Providers (OIDC) - configured after cluster creation
+# See: oidc/README.md
+
+managedNodeGroups:
+  - name: workers
+    instanceType: t3.medium
+    minSize: 1
+    desiredCapacity: 2
+    maxSize: 3
+    labels:
+      role: worker
+    tags:
+      Environment: learning
+    iam:
+      withAddonPolicies:
+        autoScaler: true   # required for Cluster Autoscaler
+        cloudWatch: true   # required for logging
+
+cloudWatch:
+  clusterLogging:
+    enableTypes:
+      - api
+      - audit
+      - authenticator

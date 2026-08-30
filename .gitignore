@@ -1,0 +1,9 @@
+# Never commit real credentials
+oidc/login-config-real.yaml
+*.pem
+*.key
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
